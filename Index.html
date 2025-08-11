@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Above & Beyond Pest ID Tool</title>
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json" />
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #003366; /* dark blue */
+    color: #f0f0f0;
+    margin: 0; padding: 20px;
+  }
+  h1 {
+    color: #ffcc00; /* yellow */
+    text-align: center;
+  }
+  .upload-section {
+    margin: 20px auto;
+    max-width: 400px;
+    background: #00509e; /* lighter blue */
+    padding: 15px;
+    border-radius: 10px;
+  }
+  input[type="file"] {
+    display: block;
+    margin: 10px auto 20px;
+    width: 100%;
+  }
+  button {
+    background-color: #ffcc00;
+    border: none;
+    color: #003366;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:hover {
+    background-color: #e6b800;
+  }
+  .results {
+    margin-top: 20px;
+    background: #00264d;
+    border-radius: 10px;
+    padding: 15px;
+  }
+  .label-item {
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<h1>Above & Beyond Pest Control</h1>
+<div class="upload-section">
+  <input type="file" id="imageUpload" accept="image/*" />
+  <button id="analyzeBtn">Analyze Photo</button>
+  <div id="results" class="results" style="display:none;">
+    <h2>Pest Control Detection Results</h2>
+    <div id="labelsList"></div>
+  </div>
+</div>
+
+<script>
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const imageUpload = document.getElementById('imageUpload');
+  const resultsDiv = document.getElementById('results');
+  const labelsList = document.getElementById('labelsList');
+
+  // Demo labels for no API key or testing
+  const demoLabels = [
+    { description: "Termite", score: 0.95 },
+    { description: "Insect", score: 0.85 },
+    { description: "Wood", score: 0.6 }
+  ];
+
+  analyzeBtn.addEventListener('click', () => {
+    if (!imageUpload.files.length) {
+      alert('Please upload a photo first.');
+      return;
+    }
+    resultsDiv.style.display = 'block';
+    labelsList.innerHTML = '<p>Analyzing... (demo mode)</p>';
+
+    // For demo, just show demo labels after a short delay
+    setTimeout(() => {
+      labelsList.innerHTML = '';
+      demoLabels.forEach(label => {
+        const item = document.createElement('div');
+        item.className = 'label-item';
+        item.textContent = `${label.description} - Confidence: ${(label.score * 100).toFixed(1)}%`;
+        labelsList.appendChild(item);
+      });
+    }, 1500);
+  });
+</script>
+
+<!-- Register service worker for PWA -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(err => {
+        console.error('Service Worker registration failed:', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
